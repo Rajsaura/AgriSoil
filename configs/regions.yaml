@@ -1,0 +1,178 @@
+# configs/regions.yaml
+# Region configuration for scalable multi-district deployment
+
+active_region: western_up
+
+regions:
+  western_up:
+    name: "Western Uttar Pradesh"
+    agro_zone: "Upper Gangetic Plains"
+    default_soil_type: "Alluvial (Sandy Loam to Clay Loam)"
+
+    # Texture-specific soil hydraulic & solute transport profiles (FAO-56 / Saxton-Rawls approximations)
+    soil_textures:
+      sandy:
+        description: "Coarse sandy loam — fast infiltration, rapid drainage, low water holding & salt retention"
+        wilting_point_pct: 9.0
+        field_capacity_pct: 23.0
+        saturation_pct: 41.0
+        drainage_coeff: 0.45
+        infiltration_cap_mm: 55.0
+        runoff_coeff: 0.15
+        ec_leach_efficiency: 0.65
+        salt_retention_factor: 0.85
+        aeration_margin_pct: 2.0
+      loamy:
+        description: "Medium alluvial loam — balanced water retention, infiltration, and drainage"
+        wilting_point_pct: 15.0
+        field_capacity_pct: 33.0
+        saturation_pct: 46.0
+        drainage_coeff: 0.25
+        infiltration_cap_mm: 32.0
+        runoff_coeff: 0.35
+        ec_leach_efficiency: 0.45
+        salt_retention_factor: 1.00
+        aeration_margin_pct: 2.0
+      clayey:
+        description: "Fine clay loam — high water retention, slow drainage, higher runoff & salt retention"
+        wilting_point_pct: 20.0
+        field_capacity_pct: 40.0
+        saturation_pct: 50.0
+        drainage_coeff: 0.12
+        infiltration_cap_mm: 18.0
+        runoff_coeff: 0.55
+        ec_leach_efficiency: 0.28
+        salt_retention_factor: 1.20
+        aeration_margin_pct: 1.5
+
+    crops:
+      wheat:
+        sowing_months: [11, 12]
+        harvest_months: [3, 4]
+        season_length_days: 150
+        critical_stage: "Crown Root Initiation (CRI)"
+        critical_days_after_sowing: [21, 25]
+        optimal_moisture_pct: [22, 34]
+        root_zone_depth_mm: 600.0
+        mad_fraction: 0.50
+        critical_mad_fraction: 0.38
+        kc_stages:
+          initial: 0.40
+          development: 0.80
+          mid: 1.15
+          late: 0.40
+          fallow: 0.30
+        water_sensitivity_multiplier: 1.35
+      sugarcane:
+        sowing_months: [2, 3, 10]
+        harvest_months: [11, 12, 1, 2]
+        season_length_days: 330
+        critical_stage: "Formative / Grand Growth"
+        critical_days_after_sowing: [60, 150]
+        optimal_moisture_pct: [26, 38]
+        root_zone_depth_mm: 800.0
+        mad_fraction: 0.55
+        critical_mad_fraction: 0.40
+        kc_stages:
+          initial: 0.45
+          development: 0.90
+          mid: 1.25
+          late: 0.75
+          fallow: 0.55
+        water_sensitivity_multiplier: 1.25
+      potato:
+        sowing_months: [10, 11]
+        harvest_months: [1, 2]
+        season_length_days: 120
+        critical_stage: "Tuber Initiation & Bulking"
+        critical_days_after_sowing: [25, 55]
+        optimal_moisture_pct: [24, 36]
+        root_zone_depth_mm: 450.0
+        mad_fraction: 0.35
+        critical_mad_fraction: 0.28
+        kc_stages:
+          initial: 0.50
+          development: 0.85
+          mid: 1.15
+          late: 0.75
+          fallow: 0.35
+        water_sensitivity_multiplier: 1.30
+
+    groundwater_stress_weights:
+      Safe: 1.0
+      Semi-Critical: 1.1
+      Critical: 1.25
+      Over-Exploited: 1.4
+
+    districts:
+      - id: "up_meerut"
+        name: "Meerut"
+        lat: 28.9845
+        lon: 77.7064
+        cgwb_status: "Critical"
+        extraction_pct: 94.0
+        soil_texture: "loamy"
+        dominant_crops: ["sugarcane", "wheat", "potato"]
+
+      - id: "up_ghaziabad"
+        name: "Ghaziabad"
+        lat: 28.6692
+        lon: 77.4538
+        cgwb_status: "Over-Exploited"
+        extraction_pct: 124.0
+        soil_texture: "loamy"
+        dominant_crops: ["wheat", "sugarcane"]
+
+      - id: "up_agra"
+        name: "Agra"
+        lat: 27.1767
+        lon: 78.0081
+        cgwb_status: "Over-Exploited"
+        extraction_pct: 111.0
+        soil_texture: "sandy"
+        dominant_crops: ["wheat", "potato"]
+
+      - id: "up_gbn"
+        name: "Gautam Buddh Nagar"
+        lat: 28.5355
+        lon: 77.3910
+        cgwb_status: "Over-Exploited"
+        extraction_pct: 105.0
+        soil_texture: "sandy"
+        dominant_crops: ["wheat", "sugarcane"]
+
+      - id: "up_shamli"
+        name: "Shamli"
+        lat: 29.4488
+        lon: 77.3132
+        cgwb_status: "Over-Exploited"
+        extraction_pct: 101.0
+        soil_texture: "clayey"
+        dominant_crops: ["sugarcane", "wheat"]
+
+      - id: "up_saharanpur"
+        name: "Saharanpur"
+        lat: 29.9680
+        lon: 77.5552
+        cgwb_status: "Critical"
+        extraction_pct: 97.0
+        soil_texture: "clayey"
+        dominant_crops: ["sugarcane", "wheat"]
+
+      - id: "up_baghpat"
+        name: "Baghpat"
+        lat: 28.9442
+        lon: 77.2189
+        cgwb_status: "Critical"
+        extraction_pct: 96.0
+        soil_texture: "loamy"
+        dominant_crops: ["sugarcane", "wheat"]
+
+      - id: "up_bulandshahr"
+        name: "Bulandshahr"
+        lat: 28.4070
+        lon: 77.8498
+        cgwb_status: "Critical"
+        extraction_pct: 93.0
+        soil_texture: "loamy"
+        dominant_crops: ["wheat", "potato", "sugarcane"]

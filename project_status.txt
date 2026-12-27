@@ -1,0 +1,150 @@
+================================================================================
+PROJECT STATUS & ARCHITECTURE SUMMARY
+An Intelligent Exploratory Data Analytics-Based Soil Behaviour Monitoring and
+Adaptive Irrigation Risk Prediction System
+================================================================================
+
+1. PROJECT COMPLETION SUMMARY
+--------------------------------------------------------------------------------
+Status: Core End-to-End Pipeline & Interactive Dashboard COMPLETE (~85-90% done)
+
+The core data ingestion, preprocessing/feature engineering, intelligent EDA
+engine, multi-class ML model training & benchmarking, SHAP explainability,
+what-if scenario simulator, and Streamlit dashboard are all implemented and
+backed by generated data and trained model artifacts.
+
+Trained Model Benchmark (Time-Ordered 80/20 Split: 6,816 train / 1,712 test):
+- Best Model: XGBoost (Accuracy: 99.82%, Macro F1: 0.9983)
+- LightGBM:   Accuracy: 99.71%, Macro F1: 0.9971
+- RandomForest: Accuracy: 97.14%, Macro F1: 0.9722
+- Risk Classes: 0: Under-Irrigation, 1: Optimal, 2: Over-Irrigation,
+                3: Salinity/Alkalinity
+
+
+2. WHAT HAS BEEN DONE
+--------------------------------------------------------------------------------
+[x] Region & Domain Configuration (configs/regions.yaml)
+    - Configured active region (Western UP), districts, CGWB groundwater
+      status, and crop/soil parameters.
+
+[x] Historical Weather & ET0 Data Ingestion (src/fetch_weather.py)
+    - Fetches daily weather (temperature, rainfall, FAO-56 ET0, wind speed)
+      from the Open-Meteo Archive API for each configured district.
+    - Raw dataset generated: data/raw/western_up_weather.csv.
+
+[x] Soil Simulation, Feature Engineering & Labelling (src/preprocessing.py)
+    - Simulates deterministic physically responsive soil parameters (moisture,
+      drying rate, pH, EC, N/P/K) per district.
+    - Engineers leak-free rolling/lag agronomic features (3-day rain/ET0,
+      water balance, days after sowing, critical stage, groundwater stress).
+    - Assigns rule-based 4-class irrigation risk labels (0-3).
+    - Processed dataset generated: data/processed/soil_weather_features.csv.
+
+[x] Intelligent EDA Engine (src/eda_engine.py)
+    - Anomaly detection: Isolation Forest + deterministic sensor/drop checks.
+    - Correlation analysis: Feature correlation matrix + t+1..t+3 lag effects.
+    - Time-series decomposition: Additive seasonal decomposition (statsmodels).
+    - Regime discovery: PCA (2D) + K-Means soil behaviour clustering.
+
+[x] ML Training & Benchmarking (src/model_train.py)
+    - Time-ordered 80/20 split (cutoff: 2026-05-02) to prevent data leakage.
+    - Benchmarks RandomForest, XGBoost, and LightGBM.
+    - Saves best model (models/best_risk_model.joblib), feature metadata
+      (models/feature_columns.json), and metrics (models/model_metrics.json).
+
+[x] Inference & SHAP Explainability (src/risk_predictor.py)
+    - Loads/caches trained model & metadata, runs risk predictions, and
+      computes SHAP explanations for individual predictions.
+
+[x] What-If Scenario Simulator & Stream Replay (src/simulator.py)
+    - Simulates what-if scenarios (rainfall, ET0, zero-tillage residue cover,
+      synthetic moisture drops) and estimates water savings (%) vs fixed
+      baseline.
+    - Supports live sensor-stream replay.
+
+[x] Interactive Streamlit Dashboard (app.py)
+    - Integrates EDA visualizations, risk predictions, SHAP explanations,
+      CGWB groundwater stress badges, and what-if/stream replay controls.
+
+
+3. WHAT IS LEFT TO IMPLEMENT
+--------------------------------------------------------------------------------
+[ ] Automated Test Suite (tests/)
+    - Add unit & integration tests (pytest) for preprocessing, EDA engine,
+      model inference, and simulator logic.
+
+[ ] Documentation (README.md)
+    - Add setup instructions, pipeline execution order, architecture diagram,
+      and dashboard usage guide.
+
+[ ] Real-Time / Hardware IoT Sensor Integration (Optional / Production)
+    - Currently soil moisture, pH, EC, and NPK are deterministically simulated
+      in preprocessing.py and replayed in simulator.py. Connecting live MQTT/
+      REST IoT soil sensors would enable real-world deployment.
+
+[ ] Live Weather Forecast Integration (Optional / Production)
+    - Currently uses Open-Meteo Archive API (historical). Integrating
+      Open-Meteo Forecast API would support forward-looking irrigation alerts.
+
+[ ] Deployment & CI/CD (Optional)
+    - Add Dockerfile / Streamlit Cloud config and GitHub Actions for linting
+      and automated testing.
+
+
+4. WHAT FILE DOES WHAT
+--------------------------------------------------------------------------------
+soil-irrigation-system/
+|-- app.py
+|   Main Streamlit web dashboard. Loads config, processed data, and model
+|   metrics; renders interactive Plotly charts for EDA, risk prediction,
+|   SHAP explainability, CGWB stress badges, and what-if/stream simulation.
+|
+|-- requirements.txt
+|   Python package dependencies (pandas, numpy, scipy, statsmodels,
+|   scikit-learn, xgboost, lightgbm, shap, plotly, streamlit, pyyaml,
+|   requests, joblib).
+|
+|-- configs/
+|   |-- regions.yaml
+|       Region and district configuration (coordinates, CGWB groundwater
+|       status, crop types, and soil/agronomic parameters).
+|
+|-- data/
+|   |-- raw/
+|   |   |-- western_up_weather.csv
+|   |       Raw daily weather & FAO-56 ET0 data fetched from Open-Meteo API.
+|   |-- processed/
+|       |-- soil_weather_features.csv
+|           Cleaned, simulated soil + engineered weather/agronomic features
+|           with 4-class irrigation risk labels.
+|
+|-- models/
+|   |-- best_risk_model.joblib
+|       Serialized best-performing trained classifier (XGBoost).
+|   |-- feature_columns.json
+|       Ordered feature column names and categorical encoding metadata.
+|   |-- model_metrics.json
+|       Train/test split info and evaluation metrics (accuracy, macro F1,
+|       per-class precision/recall/F1) for RandomForest, XGBoost, LightGBM.
+|
+|-- src/
+    |-- __init__.py
+    |   Marks src/ as a Python package.
+    |-- fetch_weather.py
+    |   Fetches historical daily weather & ET0 from Open-Meteo Archive API.
+    |-- preprocessing.py
+    |   Simulates soil dynamics, engineers rolling/lag features, and assigns
+    |   rule-based risk labels (0-3).
+    |-- eda_engine.py
+    |   Modular EDA functions: anomaly detection (Isolation Forest),
+    |   correlations & lag effects, seasonal decomposition, PCA + K-Means
+    |   soil regime clustering.
+    |-- model_train.py
+    |   Time-ordered 80/20 split, trains & benchmarks RF/XGBoost/LightGBM,
+    |   saves best model and metrics.
+    |-- risk_predictor.py
+    |   Model loading/caching, risk prediction, and SHAP explainability.
+    |-- simulator.py
+        What-if scenario simulation (zero-tillage, weather shifts, synthetic
+        anomalies) and sensor-stream replay.
+================================================================================

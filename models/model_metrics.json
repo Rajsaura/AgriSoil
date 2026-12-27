@@ -1,0 +1,3327 @@
+{
+  "metric_label": "synthetic-label benchmark performance",
+  "evaluation_disclaimer": "ALL metrics in this file represent synthetic-label benchmark performance (recovery of rule-based labels on simulated soil series driven by real Open-Meteo weather). They MUST NOT be interpreted as real-world field accuracy until validated against independent IoT sensor and agronomic ground-truth datasets.",
+  "split": {
+    "strategy": "time_ordered_80_20",
+    "cutoff_date": "2026-05-02",
+    "train_rows": 6816,
+    "test_rows": 1712,
+    "train_range": [
+      "2024-01-01",
+      "2026-05-01"
+    ],
+    "test_range": [
+      "2026-05-02",
+      "2026-12-01"
+    ]
+  },
+  "best_model": "RandomForest",
+  "models": {
+    "RandomForest": {
+      "accuracy": 0.9959,
+      "macro_f1": 0.9952,
+      "per_class_recall": {
+        "Under-Irrigation": 0.9858,
+        "Optimal": 0.9966,
+        "Over-Irrigation": 1.0,
+        "Salinity/Alkalinity": 0.996
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Under-Irrigation",
+          "Optimal",
+          "Over-Irrigation",
+          "Salinity/Alkalinity"
+        ],
+        "matrix": [
+          [
+            209,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            891,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            358,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            247
+          ]
+        ]
+      },
+      "classification_report": {
+        "Under-Irrigation": {
+          "precision": 0.9952380952380953,
+          "recall": 0.9858490566037735,
+          "f1-score": 0.990521327014218,
+          "support": 212.0
+        },
+        "Optimal": {
+          "precision": 0.9966442953020134,
+          "recall": 0.9966442953020134,
+          "f1-score": 0.9966442953020134,
+          "support": 894.0
+        },
+        "Over-Irrigation": {
+          "precision": 0.9916897506925207,
+          "recall": 1.0,
+          "f1-score": 0.9958275382475661,
+          "support": 358.0
+        },
+        "Salinity/Alkalinity": {
+          "precision": 1.0,
+          "recall": 0.9959677419354839,
+          "f1-score": 0.997979797979798,
+          "support": 248.0
+        },
+        "accuracy": 0.9959112149532711,
+        "macro avg": {
+          "precision": 0.9958930353081573,
+          "recall": 0.9946152734603178,
+          "f1-score": 0.9952432396358988,
+          "support": 1712.0
+        },
+        "weighted avg": {
+          "precision": 0.9959202143331767,
+          "recall": 0.9959112149532711,
+          "f1-score": 0.9959087441113509,
+          "support": 1712.0
+        }
+      },
+      "calibration": {
+        "brier_score_multiclass": 0.039805,
+        "brier_score_mean_per_class": 0.009951,
+        "brier_per_class": {
+          "0": 0.009319,
+          "1": 0.018368,
+          "2": 0.009074,
+          "3": 0.003044
+        },
+        "log_loss": 0.125711,
+        "ece_10bin": 0.106985,
+        "reliability_bins": [
+          {
+            "bin": "[0.4, 0.5]",
+            "count": 2,
+            "mean_confidence": 0.4522,
+            "empirical_accuracy": 0.5,
+            "gap": 0.0478
+          },
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 22,
+            "mean_confidence": 0.5625,
+            "empirical_accuracy": 0.8636,
+            "gap": 0.3011
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 60,
+            "mean_confidence": 0.658,
+            "empirical_accuracy": 0.95,
+            "gap": 0.292
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "count": 215,
+            "mean_confidence": 0.7576,
+            "empirical_accuracy": 1.0,
+            "gap": 0.2424
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 449,
+            "mean_confidence": 0.857,
+            "empirical_accuracy": 1.0,
+            "gap": 0.143
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 964,
+            "mean_confidence": 0.9558,
+            "empirical_accuracy": 1.0,
+            "gap": 0.0442
+          }
+        ]
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.9947,
+      "macro_f1": 0.994,
+      "per_class_recall": {
+        "Under-Irrigation": 0.9953,
+        "Optimal": 0.9922,
+        "Over-Irrigation": 0.9972,
+        "Salinity/Alkalinity": 1.0
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Under-Irrigation",
+          "Optimal",
+          "Over-Irrigation",
+          "Salinity/Alkalinity"
+        ],
+        "matrix": [
+          [
+            211,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            887,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            357,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            248
+          ]
+        ]
+      },
+      "classification_report": {
+        "Under-Irrigation": {
+          "precision": 0.9768518518518519,
+          "recall": 0.9952830188679245,
+          "f1-score": 0.985981308411215,
+          "support": 212.0
+        },
+        "Optimal": {
+          "precision": 0.9977502812148481,
+          "recall": 0.9921700223713646,
+          "f1-score": 0.9949523275378576,
+          "support": 894.0
+        },
+        "Over-Irrigation": {
+          "precision": 0.9972067039106145,
+          "recall": 0.9972067039106145,
+          "f1-score": 0.9972067039106145,
+          "support": 358.0
+        },
+        "Salinity/Alkalinity": {
+          "precision": 0.9959839357429718,
+          "recall": 1.0,
+          "f1-score": 0.9979879275653923,
+          "support": 248.0
+        },
+        "accuracy": 0.9947429906542056,
+        "macro avg": {
+          "precision": 0.9919481931800715,
+          "recall": 0.9961649362874759,
+          "f1-score": 0.9940320668562698,
+          "support": 1712.0
+        },
+        "weighted avg": {
+          "precision": 0.9947928505040443,
+          "recall": 0.9947429906542056,
+          "f1-score": 0.9947525842513083,
+          "support": 1712.0
+        }
+      },
+      "calibration": {
+        "brier_score_multiclass": 0.007535,
+        "brier_score_mean_per_class": 0.001884,
+        "brier_per_class": {
+          "0": 0.002463,
+          "1": 0.003697,
+          "2": 0.000883,
+          "3": 0.000493
+        },
+        "log_loss": 0.013988,
+        "ece_10bin": 0.002933,
+        "reliability_bins": [
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 1,
+            "mean_confidence": 0.5926,
+            "empirical_accuracy": 0.0,
+            "gap": -0.5926
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 5,
+            "mean_confidence": 0.6719,
+            "empirical_accuracy": 0.6,
+            "gap": -0.0719
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "count": 4,
+            "mean_confidence": 0.7434,
+            "empirical_accuracy": 0.5,
+            "gap": -0.2434
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 12,
+            "mean_confidence": 0.8384,
+            "empirical_accuracy": 0.8333,
+            "gap": -0.005
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 1690,
+            "mean_confidence": 0.997,
+            "empirical_accuracy": 0.9988,
+            "gap": 0.0018
+          }
+        ]
+      }
+    },
+    "LightGBM": {
+      "accuracy": 0.9953,
+      "macro_f1": 0.9946,
+      "per_class_recall": {
+        "Under-Irrigation": 1.0,
+        "Optimal": 0.9933,
+        "Over-Irrigation": 0.9972,
+        "Salinity/Alkalinity": 0.996
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Under-Irrigation",
+          "Optimal",
+          "Over-Irrigation",
+          "Salinity/Alkalinity"
+        ],
+        "matrix": [
+          [
+            212,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            888,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            357,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            247
+          ]
+        ]
+      },
+      "classification_report": {
+        "Under-Irrigation": {
+          "precision": 0.9769585253456221,
+          "recall": 1.0,
+          "f1-score": 0.9883449883449883,
+          "support": 212.0
+        },
+        "Optimal": {
+          "precision": 0.9988751406074241,
+          "recall": 0.9932885906040269,
+          "f1-score": 0.9960740325294447,
+          "support": 894.0
+        },
+        "Over-Irrigation": {
+          "precision": 0.9944289693593314,
+          "recall": 0.9972067039106145,
+          "f1-score": 0.99581589958159,
+          "support": 358.0
+        },
+        "Salinity/Alkalinity": {
+          "precision": 1.0,
+          "recall": 0.9959677419354839,
+          "f1-score": 0.997979797979798,
+          "support": 248.0
+        },
+        "accuracy": 0.9953271028037384,
+        "macro avg": {
+          "precision": 0.9925656588280944,
+          "recall": 0.9966157591125313,
+          "f1-score": 0.9945536796089551,
+          "support": 1712.0
+        },
+        "weighted avg": {
+          "precision": 0.9953943657166763,
+          "recall": 0.9953271028037384,
+          "f1-score": 0.9953390213549418,
+          "support": 1712.0
+        }
+      },
+      "calibration": {
+        "brier_score_multiclass": 0.008184,
+        "brier_score_mean_per_class": 0.002046,
+        "brier_per_class": {
+          "0": 0.002181,
+          "1": 0.003487,
+          "2": 0.001796,
+          "3": 0.000721
+        },
+        "log_loss": 0.015369,
+        "ece_10bin": 0.004368,
+        "reliability_bins": [
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 2,
+            "mean_confidence": 0.5508,
+            "empirical_accuracy": 1.0,
+            "gap": 0.4492
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 2,
+            "mean_confidence": 0.6434,
+            "empirical_accuracy": 0.5,
+            "gap": -0.1434
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 2,
+            "mean_confidence": 0.8458,
+            "empirical_accuracy": 0.0,
+            "gap": -0.8458
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 1706,
+            "mean_confidence": 0.9998,
+            "empirical_accuracy": 0.9971,
+            "gap": -0.0027
+          }
+        ]
+      }
+    }
+  },
+  "targets": {
+    "irrigation_status": {
+      "target_column": "irrigation_status",
+      "metric_label": "synthetic-label benchmark performance (NOT real-world accuracy)",
+      "best_model": "LightGBM",
+      "level_1_temporal_benchmark": {
+        "split_strategy": "time_ordered_80_20",
+        "cutoff_date": "2026-05-02",
+        "models": {
+          "RandomForest": {
+            "accuracy": 0.9761,
+            "macro_f1": 0.9701,
+            "per_class_recall": {
+              "Under-Irrigated": 0.892,
+              "Optimal": 0.992,
+              "Over-Irrigated": 0.9952
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigated",
+                "Optimal",
+                "Over-Irrigated"
+              ],
+              "matrix": [
+                [
+                  256,
+                  31,
+                  0
+                ],
+                [
+                  1,
+                  997,
+                  7
+                ],
+                [
+                  0,
+                  2,
+                  418
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigated": {
+                "precision": 0.9961089494163424,
+                "recall": 0.89198606271777,
+                "f1-score": 0.9411764705882353,
+                "support": 287.0
+              },
+              "Optimal": {
+                "precision": 0.9679611650485437,
+                "recall": 0.9920398009950249,
+                "f1-score": 0.9798525798525799,
+                "support": 1005.0
+              },
+              "Over-Irrigated": {
+                "precision": 0.9835294117647059,
+                "recall": 0.9952380952380953,
+                "f1-score": 0.9893491124260355,
+                "support": 420.0
+              },
+              "accuracy": 0.9760514018691588,
+              "macro avg": {
+                "precision": 0.982533175409864,
+                "recall": 0.95975465298363,
+                "f1-score": 0.9701260542889503,
+                "support": 1712.0
+              },
+              "weighted avg": {
+                "precision": 0.9764991777438393,
+                "recall": 0.9760514018691588,
+                "f1-score": 0.9756986664892531,
+                "support": 1712.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.071672,
+              "brier_score_mean_per_class": 0.023891,
+              "brier_per_class": {
+                "0": 0.022364,
+                "1": 0.035858,
+                "2": 0.01345
+              },
+              "log_loss": 0.171769,
+              "ece_10bin": 0.119092,
+              "reliability_bins": [
+                {
+                  "bin": "[0.4, 0.5]",
+                  "count": 6,
+                  "mean_confidence": 0.4737,
+                  "empirical_accuracy": 0.1667,
+                  "gap": -0.307
+                },
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 74,
+                  "mean_confidence": 0.5449,
+                  "empirical_accuracy": 0.6757,
+                  "gap": 0.1308
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 131,
+                  "mean_confidence": 0.6586,
+                  "empirical_accuracy": 0.916,
+                  "gap": 0.2574
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 252,
+                  "mean_confidence": 0.7528,
+                  "empirical_accuracy": 0.996,
+                  "gap": 0.2433
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 417,
+                  "mean_confidence": 0.8555,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.1445
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 832,
+                  "mean_confidence": 0.9554,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.0446
+                }
+              ]
+            }
+          },
+          "XGBoost": {
+            "accuracy": 0.9942,
+            "macro_f1": 0.9935,
+            "per_class_recall": {
+              "Under-Irrigated": 1.0,
+              "Optimal": 0.993,
+              "Over-Irrigated": 0.9929
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigated",
+                "Optimal",
+                "Over-Irrigated"
+              ],
+              "matrix": [
+                [
+                  287,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  998,
+                  2
+                ],
+                [
+                  0,
+                  3,
+                  417
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigated": {
+                "precision": 0.9828767123287672,
+                "recall": 1.0,
+                "f1-score": 0.9913644214162349,
+                "support": 287.0
+              },
+              "Optimal": {
+                "precision": 0.997002997002997,
+                "recall": 0.9930348258706467,
+                "f1-score": 0.9950149551345963,
+                "support": 1005.0
+              },
+              "Over-Irrigated": {
+                "precision": 0.9952267303102625,
+                "recall": 0.9928571428571429,
+                "f1-score": 0.9940405244338498,
+                "support": 420.0
+              },
+              "accuracy": 0.9941588785046729,
+              "macro avg": {
+                "precision": 0.9917021465473422,
+                "recall": 0.9952973229092632,
+                "f1-score": 0.993473300328227,
+                "support": 1712.0
+              },
+              "weighted avg": {
+                "precision": 0.9941990976382467,
+                "recall": 0.9941588785046729,
+                "f1-score": 0.9941639247190102,
+                "support": 1712.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.010499,
+              "brier_score_mean_per_class": 0.0035,
+              "brier_per_class": {
+                "0": 0.002869,
+                "1": 0.005252,
+                "2": 0.002377
+              },
+              "log_loss": 0.020702,
+              "ece_10bin": 0.00246,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 2,
+                  "mean_confidence": 0.5673,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.4327
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 4,
+                  "mean_confidence": 0.6524,
+                  "empirical_accuracy": 0.75,
+                  "gap": 0.0976
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 2,
+                  "mean_confidence": 0.7611,
+                  "empirical_accuracy": 0.5,
+                  "gap": -0.2611
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 10,
+                  "mean_confidence": 0.8453,
+                  "empirical_accuracy": 0.7,
+                  "gap": -0.1453
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 1694,
+                  "mean_confidence": 0.9976,
+                  "empirical_accuracy": 0.997,
+                  "gap": -0.0006
+                }
+              ]
+            }
+          },
+          "LightGBM": {
+            "accuracy": 0.9947,
+            "macro_f1": 0.9937,
+            "per_class_recall": {
+              "Under-Irrigated": 1.0,
+              "Optimal": 0.992,
+              "Over-Irrigated": 0.9976
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigated",
+                "Optimal",
+                "Over-Irrigated"
+              ],
+              "matrix": [
+                [
+                  287,
+                  0,
+                  0
+                ],
+                [
+                  7,
+                  997,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  419
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigated": {
+                "precision": 0.9761904761904762,
+                "recall": 1.0,
+                "f1-score": 0.9879518072289156,
+                "support": 287.0
+              },
+              "Optimal": {
+                "precision": 0.998997995991984,
+                "recall": 0.9920398009950249,
+                "f1-score": 0.9955067398901648,
+                "support": 1005.0
+              },
+              "Over-Irrigated": {
+                "precision": 0.9976190476190476,
+                "recall": 0.9976190476190476,
+                "f1-score": 0.9976190476190476,
+                "support": 420.0
+              },
+              "accuracy": 0.9947429906542056,
+              "macro avg": {
+                "precision": 0.990935839933836,
+                "recall": 0.9965529495380242,
+                "f1-score": 0.993692531579376,
+                "support": 1712.0
+              },
+              "weighted avg": {
+                "precision": 0.9948362457001231,
+                "recall": 0.9947429906542056,
+                "f1-score": 0.9947584359020528,
+                "support": 1712.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.010559,
+              "brier_score_mean_per_class": 0.00352,
+              "brier_per_class": {
+                "0": 0.004015,
+                "1": 0.005279,
+                "2": 0.001264
+              },
+              "log_loss": 0.030888,
+              "ece_10bin": 0.005345,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 1,
+                  "mean_confidence": 0.5621,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.4379
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 1,
+                  "mean_confidence": 0.801,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.199
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 1710,
+                  "mean_confidence": 0.9997,
+                  "empirical_accuracy": 0.9947,
+                  "gap": -0.005
+                }
+              ]
+            }
+          }
+        },
+        "best_model_calibrated": {
+          "accuracy": 0.9942,
+          "macro_f1": 0.9931,
+          "per_class_recall": {
+            "Under-Irrigated": 1.0,
+            "Optimal": 0.991,
+            "Over-Irrigated": 0.9976
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Under-Irrigated",
+              "Optimal",
+              "Over-Irrigated"
+            ],
+            "matrix": [
+              [
+                287,
+                0,
+                0
+              ],
+              [
+                7,
+                996,
+                2
+              ],
+              [
+                0,
+                1,
+                419
+              ]
+            ]
+          },
+          "classification_report": {
+            "Under-Irrigated": {
+              "precision": 0.9761904761904762,
+              "recall": 1.0,
+              "f1-score": 0.9879518072289156,
+              "support": 287.0
+            },
+            "Optimal": {
+              "precision": 0.9989969909729187,
+              "recall": 0.991044776119403,
+              "f1-score": 0.995004995004995,
+              "support": 1005.0
+            },
+            "Over-Irrigated": {
+              "precision": 0.995249406175772,
+              "recall": 0.9976190476190476,
+              "f1-score": 0.9964328180737217,
+              "support": 420.0
+            },
+            "accuracy": 0.9941588785046729,
+            "macro avg": {
+              "precision": 0.9901456244463889,
+              "recall": 0.9962212745794835,
+              "f1-score": 0.9931298734358774,
+              "support": 1712.0
+            },
+            "weighted avg": {
+              "precision": 0.9942543184510947,
+              "recall": 0.9941588785046729,
+              "f1-score": 0.9941728809846273,
+              "support": 1712.0
+            }
+          },
+          "calibration": {
+            "brier_score_multiclass": 0.008085,
+            "brier_score_mean_per_class": 0.002695,
+            "brier_per_class": {
+              "0": 0.002942,
+              "1": 0.004044,
+              "2": 0.001099
+            },
+            "log_loss": 0.015746,
+            "ece_10bin": 0.004087,
+            "reliability_bins": [
+              {
+                "bin": "[0.5, 0.6]",
+                "count": 2,
+                "mean_confidence": 0.5523,
+                "empirical_accuracy": 0.5,
+                "gap": -0.0523
+              },
+              {
+                "bin": "[0.6, 0.7]",
+                "count": 4,
+                "mean_confidence": 0.648,
+                "empirical_accuracy": 0.25,
+                "gap": -0.398
+              },
+              {
+                "bin": "[0.7, 0.8]",
+                "count": 6,
+                "mean_confidence": 0.7713,
+                "empirical_accuracy": 0.6667,
+                "gap": -0.1046
+              },
+              {
+                "bin": "[0.8, 0.9]",
+                "count": 7,
+                "mean_confidence": 0.8648,
+                "empirical_accuracy": 0.7143,
+                "gap": -0.1505
+              },
+              {
+                "bin": "[0.9, 1.0]",
+                "count": 1693,
+                "mean_confidence": 0.9967,
+                "empirical_accuracy": 0.9988,
+                "gap": 0.0021
+              }
+            ]
+          },
+          "calibration_strategy": "temporal_frozen_80_20_sigmoid"
+        }
+      },
+      "level_2_spatial_lodo": {
+        "strategy": "leave_one_district_out_groupkfold_8_folds",
+        "n_districts": 8,
+        "best_spatial_model": "XGBoost",
+        "models": {
+          "RandomForest": {
+            "accuracy": 0.8805,
+            "macro_f1": 0.8357,
+            "per_class_recall": {
+              "Under-Irrigated": 0.5699,
+              "Optimal": 0.9305,
+              "Over-Irrigated": 0.9623
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigated",
+                "Optimal",
+                "Over-Irrigated"
+              ],
+              "matrix": [
+                [
+                  775,
+                  584,
+                  1
+                ],
+                [
+                  280,
+                  4796,
+                  78
+                ],
+                [
+                  1,
+                  75,
+                  1938
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigated": {
+                "precision": 0.7339015151515151,
+                "recall": 0.5698529411764706,
+                "f1-score": 0.6415562913907285,
+                "support": 1360.0
+              },
+              "Optimal": {
+                "precision": 0.8791934005499542,
+                "recall": 0.9305393868839736,
+                "f1-score": 0.9041379960410972,
+                "support": 5154.0
+              },
+              "Over-Irrigated": {
+                "precision": 0.9608329201784829,
+                "recall": 0.9622641509433962,
+                "f1-score": 0.9615480029769288,
+                "support": 2014.0
+              },
+              "accuracy": 0.8805112570356473,
+              "macro avg": {
+                "precision": 0.8579759452933174,
+                "recall": 0.8208854930012802,
+                "f1-score": 0.8357474301362515,
+                "support": 8528.0
+              },
+              "weighted avg": {
+                "precision": 0.8753032772373346,
+                "recall": 0.8805112570356473,
+                "f1-score": 0.8758209974065128,
+                "support": 8528.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.230324,
+              "brier_score_mean_per_class": 0.076775,
+              "brier_per_class": {
+                "0": 0.077931,
+                "1": 0.116121,
+                "2": 0.036272
+              },
+              "log_loss": 0.41371,
+              "ece_10bin": 0.142842,
+              "reliability_bins": [
+                {
+                  "bin": "[0.3, 0.4]",
+                  "count": 14,
+                  "mean_confidence": 0.3801,
+                  "empirical_accuracy": 0.6429,
+                  "gap": 0.2627
+                },
+                {
+                  "bin": "[0.4, 0.5]",
+                  "count": 272,
+                  "mean_confidence": 0.4791,
+                  "empirical_accuracy": 0.5919,
+                  "gap": 0.1128
+                },
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 1260,
+                  "mean_confidence": 0.5516,
+                  "empirical_accuracy": 0.7079,
+                  "gap": 0.1563
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 1733,
+                  "mean_confidence": 0.6502,
+                  "empirical_accuracy": 0.88,
+                  "gap": 0.2298
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 2056,
+                  "mean_confidence": 0.7537,
+                  "empirical_accuracy": 0.9144,
+                  "gap": 0.1607
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 2270,
+                  "mean_confidence": 0.8489,
+                  "empirical_accuracy": 0.9388,
+                  "gap": 0.0898
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 923,
+                  "mean_confidence": 0.9281,
+                  "empirical_accuracy": 0.987,
+                  "gap": 0.0589
+                }
+              ]
+            },
+            "mean_fold_macro_f1_present": 0.8065,
+            "std_fold_macro_f1_present": 0.111,
+            "per_district_folds": [
+              {
+                "fold": 1,
+                "held_out_district": "up_shamli",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9315,
+                "macro_f1_present_classes": 0.9214
+              },
+              {
+                "fold": 2,
+                "held_out_district": "up_saharanpur",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8593,
+                "macro_f1_present_classes": 0.8392
+              },
+              {
+                "fold": 3,
+                "held_out_district": "up_meerut",
+                "soil_texture": "loamy",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8912,
+                "macro_f1_present_classes": 0.8786
+              },
+              {
+                "fold": 4,
+                "held_out_district": "up_ghaziabad",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8302,
+                "macro_f1_present_classes": 0.6192
+              },
+              {
+                "fold": 5,
+                "held_out_district": "up_gbn",
+                "soil_texture": "sandy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.863,
+                "macro_f1_present_classes": 0.8169
+              },
+              {
+                "fold": 6,
+                "held_out_district": "up_bulandshahr",
+                "soil_texture": "loamy",
+                "crop_type": "potato",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8255,
+                "macro_f1_present_classes": 0.6226
+              },
+              {
+                "fold": 7,
+                "held_out_district": "up_baghpat",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9737,
+                "macro_f1_present_classes": 0.8864
+              },
+              {
+                "fold": 8,
+                "held_out_district": "up_agra",
+                "soil_texture": "sandy",
+                "crop_type": "potato",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8696,
+                "macro_f1_present_classes": 0.8675
+              }
+            ]
+          },
+          "XGBoost": {
+            "accuracy": 0.9023,
+            "macro_f1": 0.8756,
+            "per_class_recall": {
+              "Under-Irrigated": 0.7316,
+              "Optimal": 0.9354,
+              "Over-Irrigated": 0.933
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigated",
+                "Optimal",
+                "Over-Irrigated"
+              ],
+              "matrix": [
+                [
+                  995,
+                  365,
+                  0
+                ],
+                [
+                  315,
+                  4821,
+                  18
+                ],
+                [
+                  0,
+                  135,
+                  1879
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigated": {
+                "precision": 0.7595419847328244,
+                "recall": 0.7316176470588235,
+                "f1-score": 0.7453183520599251,
+                "support": 1360.0
+              },
+              "Optimal": {
+                "precision": 0.9060327006201842,
+                "recall": 0.9353899883585565,
+                "f1-score": 0.9204773269689738,
+                "support": 5154.0
+              },
+              "Over-Irrigated": {
+                "precision": 0.9905113336847654,
+                "recall": 0.9329692154915591,
+                "f1-score": 0.9608795704423421,
+                "support": 2014.0
+              },
+              "accuracy": 0.9023217636022514,
+              "macro avg": {
+                "precision": 0.8853620063459245,
+                "recall": 0.8666589503029797,
+                "f1-score": 0.8755584164904137,
+                "support": 8528.0
+              },
+              "weighted avg": {
+                "precision": 0.9026218883998812,
+                "recall": 0.9023217636022514,
+                "f1-score": 0.9020854311527282,
+                "support": 8528.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.179096,
+              "brier_score_mean_per_class": 0.059699,
+              "brier_per_class": {
+                "0": 0.073306,
+                "1": 0.089513,
+                "2": 0.016277
+              },
+              "log_loss": 0.439298,
+              "ece_10bin": 0.07641,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 50,
+                  "mean_confidence": 0.5539,
+                  "empirical_accuracy": 0.58,
+                  "gap": 0.0261
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 74,
+                  "mean_confidence": 0.6536,
+                  "empirical_accuracy": 0.6081,
+                  "gap": -0.0455
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 105,
+                  "mean_confidence": 0.7552,
+                  "empirical_accuracy": 0.6667,
+                  "gap": -0.0886
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 233,
+                  "mean_confidence": 0.8603,
+                  "empirical_accuracy": 0.7124,
+                  "gap": -0.1478
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 8066,
+                  "mean_confidence": 0.9904,
+                  "empirical_accuracy": 0.9156,
+                  "gap": -0.0748
+                }
+              ]
+            },
+            "mean_fold_macro_f1_present": 0.8381,
+            "std_fold_macro_f1_present": 0.1785,
+            "per_district_folds": [
+              {
+                "fold": 1,
+                "held_out_district": "up_shamli",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9925,
+                "macro_f1_present_classes": 0.992
+              },
+              {
+                "fold": 2,
+                "held_out_district": "up_saharanpur",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9728,
+                "macro_f1_present_classes": 0.9719
+              },
+              {
+                "fold": 3,
+                "held_out_district": "up_meerut",
+                "soil_texture": "loamy",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.6792,
+                "macro_f1_present_classes": 0.4691
+              },
+              {
+                "fold": 4,
+                "held_out_district": "up_ghaziabad",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.833,
+                "macro_f1_present_classes": 0.625
+              },
+              {
+                "fold": 5,
+                "held_out_district": "up_gbn",
+                "soil_texture": "sandy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9109,
+                "macro_f1_present_classes": 0.8768
+              },
+              {
+                "fold": 6,
+                "held_out_district": "up_bulandshahr",
+                "soil_texture": "loamy",
+                "crop_type": "potato",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9109,
+                "macro_f1_present_classes": 0.8606
+              },
+              {
+                "fold": 7,
+                "held_out_district": "up_baghpat",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9972,
+                "macro_f1_present_classes": 0.9904
+              },
+              {
+                "fold": 8,
+                "held_out_district": "up_agra",
+                "soil_texture": "sandy",
+                "crop_type": "potato",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9221,
+                "macro_f1_present_classes": 0.9194
+              }
+            ]
+          },
+          "LightGBM": {
+            "accuracy": 0.9011,
+            "macro_f1": 0.8755,
+            "per_class_recall": {
+              "Under-Irrigated": 0.7463,
+              "Optimal": 0.9313,
+              "Over-Irrigated": 0.9285
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigated",
+                "Optimal",
+                "Over-Irrigated"
+              ],
+              "matrix": [
+                [
+                  1015,
+                  345,
+                  0
+                ],
+                [
+                  342,
+                  4800,
+                  12
+                ],
+                [
+                  0,
+                  144,
+                  1870
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigated": {
+                "precision": 0.7479734708916728,
+                "recall": 0.7463235294117647,
+                "f1-score": 0.7471475892528524,
+                "support": 1360.0
+              },
+              "Optimal": {
+                "precision": 0.9075439591605219,
+                "recall": 0.9313154831199069,
+                "f1-score": 0.9192760700948004,
+                "support": 5154.0
+              },
+              "Over-Irrigated": {
+                "precision": 0.9936238044633369,
+                "recall": 0.9285004965243296,
+                "f1-score": 0.9599589322381931,
+                "support": 2014.0
+              },
+              "accuracy": 0.9011491557223265,
+              "macro avg": {
+                "precision": 0.8830470781718439,
+                "recall": 0.8687131696853337,
+                "f1-score": 0.8754608638619487,
+                "support": 8528.0
+              },
+              "weighted avg": {
+                "precision": 0.9024254019834856,
+                "recall": 0.9011491557223265,
+                "f1-score": 0.9014337331355771,
+                "support": 8528.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.186835,
+              "brier_score_mean_per_class": 0.062278,
+              "brier_per_class": {
+                "0": 0.077187,
+                "1": 0.093418,
+                "2": 0.016231
+              },
+              "log_loss": 0.661655,
+              "ece_10bin": 0.084727,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 79,
+                  "mean_confidence": 0.5506,
+                  "empirical_accuracy": 0.7342,
+                  "gap": 0.1836
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 99,
+                  "mean_confidence": 0.6527,
+                  "empirical_accuracy": 0.7576,
+                  "gap": 0.1048
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 106,
+                  "mean_confidence": 0.7522,
+                  "empirical_accuracy": 0.6698,
+                  "gap": -0.0824
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 271,
+                  "mean_confidence": 0.8587,
+                  "empirical_accuracy": 0.7454,
+                  "gap": -0.1133
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 7973,
+                  "mean_confidence": 0.9955,
+                  "empirical_accuracy": 0.913,
+                  "gap": -0.0826
+                }
+              ]
+            },
+            "mean_fold_macro_f1_present": 0.8368,
+            "std_fold_macro_f1_present": 0.1787,
+            "per_district_folds": [
+              {
+                "fold": 1,
+                "held_out_district": "up_shamli",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9869,
+                "macro_f1_present_classes": 0.9882
+              },
+              {
+                "fold": 2,
+                "held_out_district": "up_saharanpur",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9887,
+                "macro_f1_present_classes": 0.9886
+              },
+              {
+                "fold": 3,
+                "held_out_district": "up_meerut",
+                "soil_texture": "loamy",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.6857,
+                "macro_f1_present_classes": 0.4736
+              },
+              {
+                "fold": 4,
+                "held_out_district": "up_ghaziabad",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8321,
+                "macro_f1_present_classes": 0.6209
+              },
+              {
+                "fold": 5,
+                "held_out_district": "up_gbn",
+                "soil_texture": "sandy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8818,
+                "macro_f1_present_classes": 0.8494
+              },
+              {
+                "fold": 6,
+                "held_out_district": "up_bulandshahr",
+                "soil_texture": "loamy",
+                "crop_type": "potato",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9146,
+                "macro_f1_present_classes": 0.8637
+              },
+              {
+                "fold": 7,
+                "held_out_district": "up_baghpat",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9944,
+                "macro_f1_present_classes": 0.988
+              },
+              {
+                "fold": 8,
+                "held_out_district": "up_agra",
+                "soil_texture": "sandy",
+                "crop_type": "potato",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigated",
+                  "Optimal",
+                  "Over-Irrigated"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.925,
+                "macro_f1_present_classes": 0.9224
+              }
+            ]
+          }
+        }
+      },
+      "level_3_rule_based_baseline": {
+        "description": "Static thresholds: soil_moisture_pct < 22.0% -> Under-Irrigated, > 36.0% -> Over-Irrigated, else Optimal (texture- & stage-agnostic)",
+        "temporal_test_set": {
+          "accuracy": 0.7161,
+          "macro_f1": 0.6895,
+          "per_class_recall": {
+            "Under-Irrigated": 0.6307,
+            "Optimal": 0.7632,
+            "Over-Irrigated": 0.6619
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Under-Irrigated",
+              "Optimal",
+              "Over-Irrigated"
+            ],
+            "matrix": [
+              [
+                181,
+                106,
+                0
+              ],
+              [
+                82,
+                767,
+                156
+              ],
+              [
+                0,
+                142,
+                278
+              ]
+            ]
+          },
+          "classification_report": {
+            "Under-Irrigated": {
+              "precision": 0.688212927756654,
+              "recall": 0.6306620209059234,
+              "f1-score": 0.6581818181818182,
+              "support": 287.0
+            },
+            "Optimal": {
+              "precision": 0.7556650246305419,
+              "recall": 0.7631840796019901,
+              "f1-score": 0.7594059405940594,
+              "support": 1005.0
+            },
+            "Over-Irrigated": {
+              "precision": 0.6405529953917051,
+              "recall": 0.6619047619047619,
+              "f1-score": 0.6510538641686182,
+              "support": 420.0
+            },
+            "accuracy": 0.7161214953271028,
+            "macro avg": {
+              "precision": 0.6948103159263003,
+              "recall": 0.6852502874708918,
+              "f1-score": 0.6895472076481654,
+              "support": 1712.0
+            },
+            "weighted avg": {
+              "precision": 0.7161172418717117,
+              "recall": 0.7161214953271028,
+              "f1-score": 0.7158550088002519,
+              "support": 1712.0
+            }
+          }
+        },
+        "full_dataset": {
+          "accuracy": 0.6921,
+          "macro_f1": 0.648,
+          "per_class_recall": {
+            "Under-Irrigated": 0.5191,
+            "Optimal": 0.7375,
+            "Over-Irrigated": 0.6927
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Under-Irrigated",
+              "Optimal",
+              "Over-Irrigated"
+            ],
+            "matrix": [
+              [
+                706,
+                654,
+                0
+              ],
+              [
+                583,
+                3801,
+                770
+              ],
+              [
+                0,
+                619,
+                1395
+              ]
+            ]
+          },
+          "classification_report": {
+            "Under-Irrigated": {
+              "precision": 0.547711404189294,
+              "recall": 0.5191176470588236,
+              "f1-score": 0.5330313325783315,
+              "support": 1360.0
+            },
+            "Optimal": {
+              "precision": 0.7491131257390619,
+              "recall": 0.7374854481955763,
+              "f1-score": 0.7432538130621823,
+              "support": 5154.0
+            },
+            "Over-Irrigated": {
+              "precision": 0.6443418013856813,
+              "recall": 0.6926514399205561,
+              "f1-score": 0.6676238334529792,
+              "support": 2014.0
+            },
+            "accuracy": 0.6920731707317073,
+            "macro avg": {
+              "precision": 0.6470554437713457,
+              "recall": 0.6497515117249854,
+              "f1-score": 0.6479696596978309,
+              "support": 8528.0
+            },
+            "weighted avg": {
+              "precision": 0.6922515182630542,
+              "recall": 0.6920731707317073,
+              "f1-score": 0.6918676319656799,
+              "support": 8528.0
+            }
+          }
+        },
+        "ml_minus_rule_macro_f1_test": 0.3042
+      }
+    },
+    "risk_label": {
+      "target_column": "risk_label",
+      "metric_label": "synthetic-label benchmark performance (NOT real-world accuracy)",
+      "best_model": "RandomForest",
+      "level_1_temporal_benchmark": {
+        "split_strategy": "time_ordered_80_20",
+        "cutoff_date": "2026-05-02",
+        "models": {
+          "RandomForest": {
+            "accuracy": 0.9959,
+            "macro_f1": 0.9952,
+            "per_class_recall": {
+              "Under-Irrigation": 0.9858,
+              "Optimal": 0.9966,
+              "Over-Irrigation": 1.0,
+              "Salinity/Alkalinity": 0.996
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigation",
+                "Optimal",
+                "Over-Irrigation",
+                "Salinity/Alkalinity"
+              ],
+              "matrix": [
+                [
+                  209,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  891,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  358,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  247
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigation": {
+                "precision": 0.9952380952380953,
+                "recall": 0.9858490566037735,
+                "f1-score": 0.990521327014218,
+                "support": 212.0
+              },
+              "Optimal": {
+                "precision": 0.9966442953020134,
+                "recall": 0.9966442953020134,
+                "f1-score": 0.9966442953020134,
+                "support": 894.0
+              },
+              "Over-Irrigation": {
+                "precision": 0.9916897506925207,
+                "recall": 1.0,
+                "f1-score": 0.9958275382475661,
+                "support": 358.0
+              },
+              "Salinity/Alkalinity": {
+                "precision": 1.0,
+                "recall": 0.9959677419354839,
+                "f1-score": 0.997979797979798,
+                "support": 248.0
+              },
+              "accuracy": 0.9959112149532711,
+              "macro avg": {
+                "precision": 0.9958930353081573,
+                "recall": 0.9946152734603178,
+                "f1-score": 0.9952432396358988,
+                "support": 1712.0
+              },
+              "weighted avg": {
+                "precision": 0.9959202143331767,
+                "recall": 0.9959112149532711,
+                "f1-score": 0.9959087441113509,
+                "support": 1712.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.039805,
+              "brier_score_mean_per_class": 0.009951,
+              "brier_per_class": {
+                "0": 0.009319,
+                "1": 0.018368,
+                "2": 0.009074,
+                "3": 0.003044
+              },
+              "log_loss": 0.125711,
+              "ece_10bin": 0.106985,
+              "reliability_bins": [
+                {
+                  "bin": "[0.4, 0.5]",
+                  "count": 2,
+                  "mean_confidence": 0.4522,
+                  "empirical_accuracy": 0.5,
+                  "gap": 0.0478
+                },
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 22,
+                  "mean_confidence": 0.5625,
+                  "empirical_accuracy": 0.8636,
+                  "gap": 0.3011
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 60,
+                  "mean_confidence": 0.658,
+                  "empirical_accuracy": 0.95,
+                  "gap": 0.292
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 215,
+                  "mean_confidence": 0.7576,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.2424
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 449,
+                  "mean_confidence": 0.857,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.143
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 964,
+                  "mean_confidence": 0.9558,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.0442
+                }
+              ]
+            }
+          },
+          "XGBoost": {
+            "accuracy": 0.9947,
+            "macro_f1": 0.994,
+            "per_class_recall": {
+              "Under-Irrigation": 0.9953,
+              "Optimal": 0.9922,
+              "Over-Irrigation": 0.9972,
+              "Salinity/Alkalinity": 1.0
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigation",
+                "Optimal",
+                "Over-Irrigation",
+                "Salinity/Alkalinity"
+              ],
+              "matrix": [
+                [
+                  211,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  887,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  357,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  248
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigation": {
+                "precision": 0.9768518518518519,
+                "recall": 0.9952830188679245,
+                "f1-score": 0.985981308411215,
+                "support": 212.0
+              },
+              "Optimal": {
+                "precision": 0.9977502812148481,
+                "recall": 0.9921700223713646,
+                "f1-score": 0.9949523275378576,
+                "support": 894.0
+              },
+              "Over-Irrigation": {
+                "precision": 0.9972067039106145,
+                "recall": 0.9972067039106145,
+                "f1-score": 0.9972067039106145,
+                "support": 358.0
+              },
+              "Salinity/Alkalinity": {
+                "precision": 0.9959839357429718,
+                "recall": 1.0,
+                "f1-score": 0.9979879275653923,
+                "support": 248.0
+              },
+              "accuracy": 0.9947429906542056,
+              "macro avg": {
+                "precision": 0.9919481931800715,
+                "recall": 0.9961649362874759,
+                "f1-score": 0.9940320668562698,
+                "support": 1712.0
+              },
+              "weighted avg": {
+                "precision": 0.9947928505040443,
+                "recall": 0.9947429906542056,
+                "f1-score": 0.9947525842513083,
+                "support": 1712.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.007535,
+              "brier_score_mean_per_class": 0.001884,
+              "brier_per_class": {
+                "0": 0.002463,
+                "1": 0.003697,
+                "2": 0.000883,
+                "3": 0.000493
+              },
+              "log_loss": 0.013988,
+              "ece_10bin": 0.002933,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 1,
+                  "mean_confidence": 0.5926,
+                  "empirical_accuracy": 0.0,
+                  "gap": -0.5926
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 5,
+                  "mean_confidence": 0.6719,
+                  "empirical_accuracy": 0.6,
+                  "gap": -0.0719
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 4,
+                  "mean_confidence": 0.7434,
+                  "empirical_accuracy": 0.5,
+                  "gap": -0.2434
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 12,
+                  "mean_confidence": 0.8384,
+                  "empirical_accuracy": 0.8333,
+                  "gap": -0.005
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 1690,
+                  "mean_confidence": 0.997,
+                  "empirical_accuracy": 0.9988,
+                  "gap": 0.0018
+                }
+              ]
+            }
+          },
+          "LightGBM": {
+            "accuracy": 0.9953,
+            "macro_f1": 0.9946,
+            "per_class_recall": {
+              "Under-Irrigation": 1.0,
+              "Optimal": 0.9933,
+              "Over-Irrigation": 0.9972,
+              "Salinity/Alkalinity": 0.996
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigation",
+                "Optimal",
+                "Over-Irrigation",
+                "Salinity/Alkalinity"
+              ],
+              "matrix": [
+                [
+                  212,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  888,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  357,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  247
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigation": {
+                "precision": 0.9769585253456221,
+                "recall": 1.0,
+                "f1-score": 0.9883449883449883,
+                "support": 212.0
+              },
+              "Optimal": {
+                "precision": 0.9988751406074241,
+                "recall": 0.9932885906040269,
+                "f1-score": 0.9960740325294447,
+                "support": 894.0
+              },
+              "Over-Irrigation": {
+                "precision": 0.9944289693593314,
+                "recall": 0.9972067039106145,
+                "f1-score": 0.99581589958159,
+                "support": 358.0
+              },
+              "Salinity/Alkalinity": {
+                "precision": 1.0,
+                "recall": 0.9959677419354839,
+                "f1-score": 0.997979797979798,
+                "support": 248.0
+              },
+              "accuracy": 0.9953271028037384,
+              "macro avg": {
+                "precision": 0.9925656588280944,
+                "recall": 0.9966157591125313,
+                "f1-score": 0.9945536796089551,
+                "support": 1712.0
+              },
+              "weighted avg": {
+                "precision": 0.9953943657166763,
+                "recall": 0.9953271028037384,
+                "f1-score": 0.9953390213549418,
+                "support": 1712.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.008184,
+              "brier_score_mean_per_class": 0.002046,
+              "brier_per_class": {
+                "0": 0.002181,
+                "1": 0.003487,
+                "2": 0.001796,
+                "3": 0.000721
+              },
+              "log_loss": 0.015369,
+              "ece_10bin": 0.004368,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 2,
+                  "mean_confidence": 0.5508,
+                  "empirical_accuracy": 1.0,
+                  "gap": 0.4492
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 2,
+                  "mean_confidence": 0.6434,
+                  "empirical_accuracy": 0.5,
+                  "gap": -0.1434
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 2,
+                  "mean_confidence": 0.8458,
+                  "empirical_accuracy": 0.0,
+                  "gap": -0.8458
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 1706,
+                  "mean_confidence": 0.9998,
+                  "empirical_accuracy": 0.9971,
+                  "gap": -0.0027
+                }
+              ]
+            }
+          }
+        },
+        "best_model_calibrated": {
+          "accuracy": 0.993,
+          "macro_f1": 0.9928,
+          "per_class_recall": {
+            "Under-Irrigation": 0.9953,
+            "Optimal": 0.9888,
+            "Over-Irrigation": 1.0,
+            "Salinity/Alkalinity": 0.996
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Under-Irrigation",
+              "Optimal",
+              "Over-Irrigation",
+              "Salinity/Alkalinity"
+            ],
+            "matrix": [
+              [
+                211,
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                884,
+                7,
+                0
+              ],
+              [
+                0,
+                0,
+                358,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                247
+              ]
+            ]
+          },
+          "classification_report": {
+            "Under-Irrigation": {
+              "precision": 0.985981308411215,
+              "recall": 0.9952830188679245,
+              "f1-score": 0.9906103286384976,
+              "support": 212.0
+            },
+            "Optimal": {
+              "precision": 0.9988700564971752,
+              "recall": 0.9888143176733781,
+              "f1-score": 0.9938167509836987,
+              "support": 894.0
+            },
+            "Over-Irrigation": {
+              "precision": 0.9781420765027322,
+              "recall": 1.0,
+              "f1-score": 0.988950276243094,
+              "support": 358.0
+            },
+            "Salinity/Alkalinity": {
+              "precision": 1.0,
+              "recall": 0.9959677419354839,
+              "f1-score": 0.997979797979798,
+              "support": 248.0
+            },
+            "accuracy": 0.9929906542056075,
+            "macro avg": {
+              "precision": 0.9907483603527806,
+              "recall": 0.9950162696191966,
+              "f1-score": 0.992839288461272,
+              "support": 1712.0
+            },
+            "weighted avg": {
+              "precision": 0.9931032308876345,
+              "recall": 0.9929906542056075,
+              "f1-score": 0.9930051132271062,
+              "support": 1712.0
+            }
+          },
+          "calibration": {
+            "brier_score_multiclass": 0.011955,
+            "brier_score_mean_per_class": 0.002989,
+            "brier_per_class": {
+              "0": 0.00283,
+              "1": 0.005724,
+              "2": 0.003042,
+              "3": 0.000359
+            },
+            "log_loss": 0.027558,
+            "ece_10bin": 0.009715,
+            "reliability_bins": [
+              {
+                "bin": "[0.4, 0.5]",
+                "count": 2,
+                "mean_confidence": 0.4811,
+                "empirical_accuracy": 0.0,
+                "gap": -0.4811
+              },
+              {
+                "bin": "[0.5, 0.6]",
+                "count": 5,
+                "mean_confidence": 0.5315,
+                "empirical_accuracy": 0.6,
+                "gap": 0.0685
+              },
+              {
+                "bin": "[0.6, 0.7]",
+                "count": 11,
+                "mean_confidence": 0.6474,
+                "empirical_accuracy": 0.9091,
+                "gap": 0.2617
+              },
+              {
+                "bin": "[0.7, 0.8]",
+                "count": 18,
+                "mean_confidence": 0.7603,
+                "empirical_accuracy": 0.8889,
+                "gap": 0.1286
+              },
+              {
+                "bin": "[0.8, 0.9]",
+                "count": 26,
+                "mean_confidence": 0.8564,
+                "empirical_accuracy": 0.8846,
+                "gap": 0.0282
+              },
+              {
+                "bin": "[0.9, 1.0]",
+                "count": 1650,
+                "mean_confidence": 0.9931,
+                "empirical_accuracy": 0.9988,
+                "gap": 0.0057
+              }
+            ]
+          },
+          "calibration_strategy": "temporal_frozen_80_20_sigmoid"
+        }
+      },
+      "level_2_spatial_lodo": {
+        "strategy": "leave_one_district_out_groupkfold_8_folds",
+        "n_districts": 8,
+        "best_spatial_model": "LightGBM",
+        "models": {
+          "RandomForest": {
+            "accuracy": 0.8558,
+            "macro_f1": 0.7949,
+            "per_class_recall": {
+              "Under-Irrigation": 0.6029,
+              "Optimal": 0.9412,
+              "Over-Irrigation": 0.9614,
+              "Salinity/Alkalinity": 0.5388
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigation",
+                "Optimal",
+                "Over-Irrigation",
+                "Salinity/Alkalinity"
+              ],
+              "matrix": [
+                [
+                  671,
+                  442,
+                  0,
+                  0
+                ],
+                [
+                  188,
+                  4339,
+                  83,
+                  0
+                ],
+                [
+                  0,
+                  71,
+                  1767,
+                  0
+                ],
+                [
+                  61,
+                  258,
+                  127,
+                  521
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigation": {
+                "precision": 0.7293478260869565,
+                "recall": 0.6028751123090745,
+                "f1-score": 0.6601082144613871,
+                "support": 1113.0
+              },
+              "Optimal": {
+                "precision": 0.849119373776908,
+                "recall": 0.9412147505422993,
+                "f1-score": 0.892798353909465,
+                "support": 4610.0
+              },
+              "Over-Irrigation": {
+                "precision": 0.8937784522003035,
+                "recall": 0.9613710554951034,
+                "f1-score": 0.926343381389253,
+                "support": 1838.0
+              },
+              "Salinity/Alkalinity": {
+                "precision": 1.0,
+                "recall": 0.5387797311271976,
+                "f1-score": 0.7002688172043011,
+                "support": 967.0
+              },
+              "accuracy": 0.8557692307692307,
+              "macro avg": {
+                "precision": 0.868061413016042,
+                "recall": 0.7610601623684188,
+                "f1-score": 0.7948796917411016,
+                "support": 8528.0
+              },
+              "weighted avg": {
+                "precision": 0.8602215336175524,
+                "recall": 0.8557692307692307,
+                "f1-score": 0.8478283226369798,
+                "support": 8528.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.267428,
+              "brier_score_mean_per_class": 0.066857,
+              "brier_per_class": {
+                "0": 0.065396,
+                "1": 0.115037,
+                "2": 0.040995,
+                "3": 0.046
+              },
+              "log_loss": 0.496921,
+              "ece_10bin": 0.144667,
+              "reliability_bins": [
+                {
+                  "bin": "[0.3, 0.4]",
+                  "count": 51,
+                  "mean_confidence": 0.3616,
+                  "empirical_accuracy": 0.2157,
+                  "gap": -0.1459
+                },
+                {
+                  "bin": "[0.4, 0.5]",
+                  "count": 528,
+                  "mean_confidence": 0.4708,
+                  "empirical_accuracy": 0.5549,
+                  "gap": 0.0841
+                },
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 1741,
+                  "mean_confidence": 0.5473,
+                  "empirical_accuracy": 0.784,
+                  "gap": 0.2367
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 1715,
+                  "mean_confidence": 0.6538,
+                  "empirical_accuracy": 0.8,
+                  "gap": 0.1462
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 1691,
+                  "mean_confidence": 0.7484,
+                  "empirical_accuracy": 0.919,
+                  "gap": 0.1705
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 1626,
+                  "mean_confidence": 0.8485,
+                  "empirical_accuracy": 0.9742,
+                  "gap": 0.1256
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 1176,
+                  "mean_confidence": 0.9291,
+                  "empirical_accuracy": 0.9515,
+                  "gap": 0.0224
+                }
+              ]
+            },
+            "mean_fold_macro_f1_present": 0.7667,
+            "std_fold_macro_f1_present": 0.1188,
+            "per_district_folds": [
+              {
+                "fold": 1,
+                "held_out_district": "up_shamli",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.6679,
+                "macro_f1_present_classes": 0.5969
+              },
+              {
+                "fold": 2,
+                "held_out_district": "up_saharanpur",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8058,
+                "macro_f1_present_classes": 0.8373
+              },
+              {
+                "fold": 3,
+                "held_out_district": "up_meerut",
+                "soil_texture": "loamy",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9006,
+                "macro_f1_present_classes": 0.9202
+              },
+              {
+                "fold": 4,
+                "held_out_district": "up_ghaziabad",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9043,
+                "macro_f1_present_classes": 0.6787
+              },
+              {
+                "fold": 5,
+                "held_out_district": "up_gbn",
+                "soil_texture": "sandy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9099,
+                "macro_f1_present_classes": 0.8694
+              },
+              {
+                "fold": 6,
+                "held_out_district": "up_bulandshahr",
+                "soil_texture": "loamy",
+                "crop_type": "potato",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8302,
+                "macro_f1_present_classes": 0.6165
+              },
+              {
+                "fold": 7,
+                "held_out_district": "up_baghpat",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.955,
+                "macro_f1_present_classes": 0.7318
+              },
+              {
+                "fold": 8,
+                "held_out_district": "up_agra",
+                "soil_texture": "sandy",
+                "crop_type": "potato",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8724,
+                "macro_f1_present_classes": 0.883
+              }
+            ]
+          },
+          "XGBoost": {
+            "accuracy": 0.8579,
+            "macro_f1": 0.8061,
+            "per_class_recall": {
+              "Under-Irrigation": 0.735,
+              "Optimal": 0.9252,
+              "Over-Irrigation": 0.9309,
+              "Salinity/Alkalinity": 0.5398
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigation",
+                "Optimal",
+                "Over-Irrigation",
+                "Salinity/Alkalinity"
+              ],
+              "matrix": [
+                [
+                  818,
+                  295,
+                  0,
+                  0
+                ],
+                [
+                  328,
+                  4265,
+                  16,
+                  1
+                ],
+                [
+                  0,
+                  127,
+                  1711,
+                  0
+                ],
+                [
+                  69,
+                  253,
+                  123,
+                  522
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigation": {
+                "precision": 0.6732510288065844,
+                "recall": 0.7349505840071878,
+                "f1-score": 0.7027491408934707,
+                "support": 1113.0
+              },
+              "Optimal": {
+                "precision": 0.8633603238866396,
+                "recall": 0.9251626898047722,
+                "f1-score": 0.8931937172774869,
+                "support": 4610.0
+              },
+              "Over-Irrigation": {
+                "precision": 0.9248648648648649,
+                "recall": 0.9309031556039173,
+                "f1-score": 0.9278741865509761,
+                "support": 1838.0
+              },
+              "Salinity/Alkalinity": {
+                "precision": 0.9980879541108987,
+                "recall": 0.5398138572905895,
+                "f1-score": 0.7006711409395974,
+                "support": 967.0
+              },
+              "accuracy": 0.8578799249530957,
+              "macro avg": {
+                "precision": 0.8648910429172469,
+                "recall": 0.7827075716766168,
+                "f1-score": 0.8061220464153829,
+                "support": 8528.0
+              },
+              "weighted avg": {
+                "precision": 0.8670816324373825,
+                "recall": 0.8578799249530957,
+                "f1-score": 0.8539827132543307,
+                "support": 8528.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.232107,
+              "brier_score_mean_per_class": 0.058027,
+              "brier_per_class": {
+                "0": 0.069117,
+                "1": 0.097144,
+                "2": 0.025138,
+                "3": 0.040709
+              },
+              "log_loss": 0.50054,
+              "ece_10bin": 0.08956,
+              "reliability_bins": [
+                {
+                  "bin": "[0.4, 0.5]",
+                  "count": 25,
+                  "mean_confidence": 0.4751,
+                  "empirical_accuracy": 0.32,
+                  "gap": -0.1551
+                },
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 212,
+                  "mean_confidence": 0.5515,
+                  "empirical_accuracy": 0.5283,
+                  "gap": -0.0232
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 295,
+                  "mean_confidence": 0.6542,
+                  "empirical_accuracy": 0.6102,
+                  "gap": -0.0441
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 352,
+                  "mean_confidence": 0.7515,
+                  "empirical_accuracy": 0.6023,
+                  "gap": -0.1492
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 488,
+                  "mean_confidence": 0.8555,
+                  "empirical_accuracy": 0.5676,
+                  "gap": -0.2879
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 7156,
+                  "mean_confidence": 0.9888,
+                  "empirical_accuracy": 0.9121,
+                  "gap": -0.0767
+                }
+              ]
+            },
+            "mean_fold_macro_f1_present": 0.7508,
+            "std_fold_macro_f1_present": 0.1392,
+            "per_district_folds": [
+              {
+                "fold": 1,
+                "held_out_district": "up_shamli",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.6726,
+                "macro_f1_present_classes": 0.6045
+              },
+              {
+                "fold": 2,
+                "held_out_district": "up_saharanpur",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9184,
+                "macro_f1_present_classes": 0.6832
+              },
+              {
+                "fold": 3,
+                "held_out_district": "up_meerut",
+                "soil_texture": "loamy",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.7195,
+                "macro_f1_present_classes": 0.5534
+              },
+              {
+                "fold": 4,
+                "held_out_district": "up_ghaziabad",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9006,
+                "macro_f1_present_classes": 0.6754
+              },
+              {
+                "fold": 5,
+                "held_out_district": "up_gbn",
+                "soil_texture": "sandy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9128,
+                "macro_f1_present_classes": 0.8795
+              },
+              {
+                "fold": 6,
+                "held_out_district": "up_bulandshahr",
+                "soil_texture": "loamy",
+                "crop_type": "potato",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.864,
+                "macro_f1_present_classes": 0.7423
+              },
+              {
+                "fold": 7,
+                "held_out_district": "up_baghpat",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9897,
+                "macro_f1_present_classes": 0.9506
+              },
+              {
+                "fold": 8,
+                "held_out_district": "up_agra",
+                "soil_texture": "sandy",
+                "crop_type": "potato",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.8856,
+                "macro_f1_present_classes": 0.9177
+              }
+            ]
+          },
+          "LightGBM": {
+            "accuracy": 0.8799,
+            "macro_f1": 0.8716,
+            "per_class_recall": {
+              "Under-Irrigation": 0.8032,
+              "Optimal": 0.8629,
+              "Over-Irrigation": 0.9434,
+              "Salinity/Alkalinity": 0.9286
+            },
+            "confusion_matrix": {
+              "labels": [
+                "Under-Irrigation",
+                "Optimal",
+                "Over-Irrigation",
+                "Salinity/Alkalinity"
+              ],
+              "matrix": [
+                [
+                  894,
+                  219,
+                  0,
+                  0
+                ],
+                [
+                  618,
+                  3978,
+                  13,
+                  1
+                ],
+                [
+                  0,
+                  104,
+                  1734,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  63,
+                  898
+                ]
+              ]
+            },
+            "classification_report": {
+              "Under-Irrigation": {
+                "precision": 0.5912698412698413,
+                "recall": 0.8032345013477089,
+                "f1-score": 0.6811428571428572,
+                "support": 1113.0
+              },
+              "Optimal": {
+                "precision": 0.9236127234734154,
+                "recall": 0.8629067245119306,
+                "f1-score": 0.8922283279129752,
+                "support": 4610.0
+              },
+              "Over-Irrigation": {
+                "precision": 0.958011049723757,
+                "recall": 0.9434167573449401,
+                "f1-score": 0.9506578947368421,
+                "support": 1838.0
+              },
+              "Salinity/Alkalinity": {
+                "precision": 0.9988876529477196,
+                "recall": 0.9286452947259566,
+                "f1-score": 0.962486602357985,
+                "support": 967.0
+              },
+              "accuracy": 0.8799249530956847,
+              "macro avg": {
+                "precision": 0.8679453168536834,
+                "recall": 0.884550819482634,
+                "f1-score": 0.8716289205376648,
+                "support": 8528.0
+              },
+              "weighted avg": {
+                "precision": 0.896187459936502,
+                "recall": 0.8799249530956847,
+                "f1-score": 0.8852390181385205,
+                "support": 8528.0
+              }
+            },
+            "calibration": {
+              "brier_score_multiclass": 0.200669,
+              "brier_score_mean_per_class": 0.050167,
+              "brier_per_class": {
+                "0": 0.08317,
+                "1": 0.095361,
+                "2": 0.016223,
+                "3": 0.005915
+              },
+              "log_loss": 0.681051,
+              "ece_10bin": 0.087292,
+              "reliability_bins": [
+                {
+                  "bin": "[0.5, 0.6]",
+                  "count": 173,
+                  "mean_confidence": 0.5509,
+                  "empirical_accuracy": 0.6127,
+                  "gap": 0.0618
+                },
+                {
+                  "bin": "[0.6, 0.7]",
+                  "count": 205,
+                  "mean_confidence": 0.6544,
+                  "empirical_accuracy": 0.5463,
+                  "gap": -0.108
+                },
+                {
+                  "bin": "[0.7, 0.8]",
+                  "count": 252,
+                  "mean_confidence": 0.7517,
+                  "empirical_accuracy": 0.4841,
+                  "gap": -0.2676
+                },
+                {
+                  "bin": "[0.8, 0.9]",
+                  "count": 365,
+                  "mean_confidence": 0.8518,
+                  "empirical_accuracy": 0.5507,
+                  "gap": -0.3012
+                },
+                {
+                  "bin": "[0.9, 1.0]",
+                  "count": 7533,
+                  "mean_confidence": 0.9953,
+                  "empirical_accuracy": 0.9243,
+                  "gap": -0.0709
+                }
+              ]
+            },
+            "mean_fold_macro_f1_present": 0.8392,
+            "std_fold_macro_f1_present": 0.0849,
+            "per_district_folds": [
+              {
+                "fold": 1,
+                "held_out_district": "up_shamli",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9493,
+                "macro_f1_present_classes": 0.9573
+              },
+              {
+                "fold": 2,
+                "held_out_district": "up_saharanpur",
+                "soil_texture": "clayey",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9268,
+                "macro_f1_present_classes": 0.8904
+              },
+              {
+                "fold": 3,
+                "held_out_district": "up_meerut",
+                "soil_texture": "loamy",
+                "crop_type": "sugarcane",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.7589,
+                "macro_f1_present_classes": 0.7379
+              },
+              {
+                "fold": 4,
+                "held_out_district": "up_ghaziabad",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9728,
+                "macro_f1_present_classes": 0.7271
+              },
+              {
+                "fold": 5,
+                "held_out_district": "up_gbn",
+                "soil_texture": "sandy",
+                "crop_type": "wheat",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9071,
+                "macro_f1_present_classes": 0.874
+              },
+              {
+                "fold": 6,
+                "held_out_district": "up_bulandshahr",
+                "soil_texture": "loamy",
+                "crop_type": "potato",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.878,
+                "macro_f1_present_classes": 0.7795
+              },
+              {
+                "fold": 7,
+                "held_out_district": "up_baghpat",
+                "soil_texture": "loamy",
+                "crop_type": "wheat",
+                "cgwb_status": "Critical",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.9869,
+                "macro_f1_present_classes": 0.9483
+              },
+              {
+                "fold": 8,
+                "held_out_district": "up_agra",
+                "soil_texture": "sandy",
+                "crop_type": "potato",
+                "cgwb_status": "Over-Exploited",
+                "n_rows": 1066,
+                "present_classes": [
+                  "Under-Irrigation",
+                  "Optimal",
+                  "Over-Irrigation",
+                  "Salinity/Alkalinity"
+                ],
+                "classes_missing_in_train": [],
+                "accuracy": 0.6595,
+                "macro_f1_present_classes": 0.7988
+              }
+            ]
+          }
+        }
+      },
+      "level_3_rule_based_baseline": {
+        "description": "Static thresholds: EC >= 2.2 or pH >= 8.4 -> Salinity/Alkalinity; else soil_moisture_pct < 22.0% -> Under-Irrigation, > 36.0% -> Over-Irrigation, else Optimal",
+        "temporal_test_set": {
+          "accuracy": 0.788,
+          "macro_f1": 0.788,
+          "per_class_recall": {
+            "Under-Irrigation": 0.7217,
+            "Optimal": 0.811,
+            "Over-Irrigation": 0.6229,
+            "Salinity/Alkalinity": 1.0
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Under-Irrigation",
+              "Optimal",
+              "Over-Irrigation",
+              "Salinity/Alkalinity"
+            ],
+            "matrix": [
+              [
+                153,
+                59,
+                0,
+                0
+              ],
+              [
+                82,
+                725,
+                87,
+                0
+              ],
+              [
+                0,
+                135,
+                223,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                248
+              ]
+            ]
+          },
+          "classification_report": {
+            "Under-Irrigation": {
+              "precision": 0.6510638297872341,
+              "recall": 0.7216981132075472,
+              "f1-score": 0.6845637583892618,
+              "support": 212.0
+            },
+            "Optimal": {
+              "precision": 0.7889009793253536,
+              "recall": 0.8109619686800895,
+              "f1-score": 0.7997793712079426,
+              "support": 894.0
+            },
+            "Over-Irrigation": {
+              "precision": 0.7193548387096774,
+              "recall": 0.6229050279329609,
+              "f1-score": 0.6676646706586826,
+              "support": 358.0
+            },
+            "Salinity/Alkalinity": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 248.0
+            },
+            "accuracy": 0.7879672897196262,
+            "macro avg": {
+              "precision": 0.7898299119555663,
+              "recall": 0.7888912774551493,
+              "f1-score": 0.7880019500639718,
+              "support": 1712.0
+            },
+            "weighted avg": {
+              "precision": 0.7878691820618133,
+              "recall": 0.7879672897196262,
+              "f1-score": 0.7868891511298088,
+              "support": 1712.0
+            }
+          }
+        },
+        "full_dataset": {
+          "accuracy": 0.7275,
+          "macro_f1": 0.7338,
+          "per_class_recall": {
+            "Under-Irrigation": 0.5319,
+            "Optimal": 0.7354,
+            "Over-Irrigation": 0.6828,
+            "Salinity/Alkalinity": 1.0
+          },
+          "confusion_matrix": {
+            "labels": [
+              "Under-Irrigation",
+              "Optimal",
+              "Over-Irrigation",
+              "Salinity/Alkalinity"
+            ],
+            "matrix": [
+              [
+                592,
+                521,
+                0,
+                0
+              ],
+              [
+                581,
+                3390,
+                639,
+                0
+              ],
+              [
+                0,
+                583,
+                1255,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                967
+              ]
+            ]
+          },
+          "classification_report": {
+            "Under-Irrigation": {
+              "precision": 0.5046888320545609,
+              "recall": 0.531895777178796,
+              "f1-score": 0.5179352580927384,
+              "support": 1113.0
+            },
+            "Optimal": {
+              "precision": 0.7543391188251002,
+              "recall": 0.735357917570499,
+              "f1-score": 0.7447275922671354,
+              "support": 4610.0
+            },
+            "Over-Irrigation": {
+              "precision": 0.6626187961985216,
+              "recall": 0.6828073993471164,
+              "f1-score": 0.672561629153269,
+              "support": 1838.0
+            },
+            "Salinity/Alkalinity": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 967.0
+            },
+            "accuracy": 0.7274859287054409,
+            "macro avg": {
+              "precision": 0.7304116867695457,
+              "recall": 0.7375152735241028,
+              "f1-score": 0.7338061198782857,
+              "support": 8528.0
+            },
+            "weighted avg": {
+              "precision": 0.7298446711155394,
+              "recall": 0.7274859287054409,
+              "f1-score": 0.7285206867955465,
+              "support": 8528.0
+            }
+          }
+        },
+        "ml_minus_rule_macro_f1_test": 0.2072
+      }
+    }
+  }
+}

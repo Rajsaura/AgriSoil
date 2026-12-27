@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-canvas: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0eee8;
+  --color-border-subtle: #e2dfd7;
+  --color-forest: #2d5a3d;
+  --color-forest-dark: #21442d;
+  --color-sage: #4a7c59;
+  --color-sage-soft: #e6efe8;
+  --color-amber-warn: #b45309;
+  --color-amber-soft: #fef3c7;
+  --color-terracotta: #b5452e;
+  --color-terracotta-soft: #fbeae6;
+  --color-slate-ink: #1e293b;
+  --color-slate-muted: #64748b;
+  --color-water: #2c6e91;
+  --color-water-soft: #e6f2f7;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-slate-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Custom earthy range sliders */
+input[type="range"].agri-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #dcd8ce;
+  outline: none;
+}
+
+input[type="range"].agri-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2d5a3d;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(30, 41, 59, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].agri-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #2d5a3d;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(30, 41, 59, 0.25);
+  cursor: pointer;
+}
+
+/* Ensure Leaflet map tiles stay nicely inside bordered cards */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #eeece4;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid #e2dfd7;
+  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
